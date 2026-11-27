@@ -6,27 +6,25 @@
   <title>AI Media & Audio Studio</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: #090d16; color: #f8fafc; padding: 20px; }
-    .container { max-width: 1000px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #1e293b; padding-bottom: 16px; margin-bottom: 24px; }
-    h1 { margin: 0; font-size: 1.6rem; background: linear-gradient(90deg, #38bdf8, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    body { margin: 0; background: #090d16; color: #f8fafc; padding: 16px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #1e293b; padding-bottom: 14px; margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 1.4rem; background: linear-gradient(90deg, #38bdf8, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     input[type="password"], textarea { width: 100%; background: #131b2e; border: 1px solid #2d3b59; color: white; border-radius: 10px; padding: 12px; font-size: 0.95rem; }
-    .api-box { width: 300px; }
-    .card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 20px; margin-bottom: 20px; }
-    .dropzone { border: 2px dashed #38bdf8; border-radius: 12px; padding: 28px; text-align: center; cursor: pointer; background: rgba(56, 189, 248, 0.06); transition: 0.2s; }
-    .dropzone:hover { background: rgba(56, 189, 248, 0.14); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
-    .grid img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid #334155; }
-    .btn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 16px; }
-    button { background: linear-gradient(135deg, #2563eb, #9333ea); color: white; border: none; padding: 14px 16px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: 0.15s; }
-    button:hover { opacity: 0.9; transform: translateY(-1px); }
-    button:active { transform: scale(0.98); }
+    .api-box { width: 100%; max-width: 320px; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    h3 { margin-top: 0; font-size: 1.05rem; }
+    .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dropzone { border: 2px dashed #38bdf8; border-radius: 12px; padding: 18px 12px; text-align: center; cursor: pointer; background: rgba(56, 189, 248, 0.08); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; margin-top: 12px; }
+    .grid img { width: 100%; height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid #334155; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    button { background: linear-gradient(135deg, #2563eb, #9333ea); color: white; border: none; padding: 14px 12px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    button:active { transform: scale(0.97); }
     button.secondary { background: #1e293b; border: 1px solid #334155; }
-    .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 768px) { .studio-grid { grid-template-columns: 1fr; } }
     canvas { width: 100%; border-radius: 10px; background: #000; border: 1px solid #334155; display: block; }
-    .output { background: #070a11; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; min-height: 180px; max-height: 300px; overflow-y: auto; white-space: pre-wrap; line-height: 1.5; font-size: 0.92rem; }
-    .audio-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; background: #1e293b; padding: 10px 14px; border-radius: 10px; }
+    .output { background: #070a11; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; min-height: 140px; white-space: pre-wrap; line-height: 1.5; font-size: 0.9rem; }
+    .audio-controls { display: flex; gap: 10px; align-items: center; margin-top: 10px; background: #1e293b; padding: 10px; border-radius: 10px; }
   </style>
 </head>
 <body>
@@ -34,55 +32,52 @@
     <header>
       <h1>AI Media & Audio Studio</h1>
       <div class="api-box">
-        <input type="password" id="apiKey" placeholder="Paste Gemini API Key (://google.com)" />
+        <input type="password" id="apiKey" placeholder="Paste Gemini API Key here..." />
       </div>
     </header>
 
     <div class="card">
-      <h3>1. Upload Unlimited Photos & Optional Audio Track</h3>
-      <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 12px;">
+      <h3>1. Upload Unlimited Photos & Audio</h3>
+      <div class="upload-grid">
         <div class="dropzone" onclick="document.getElementById('fileInput').click()">
-          <strong>+ Upload Unlimited Photos</strong><br/>
-          <span style="font-size:0.85rem; color:#94a3b8;">Click to select as many photos as you want</span>
+          <strong>+ Add Photos</strong><br/>
+          <span style="font-size:0.8rem; color:#94a3b8;">Unlimited images</span>
           <input type="file" id="fileInput" multiple accept="image/*" style="display:none" />
         </div>
         <div class="dropzone" style="border-color:#a855f7;" onclick="document.getElementById('audioInput').click()">
-          <strong>+ Upload Audio/Song</strong><br/>
-          <span id="audioFileName" style="font-size:0.85rem; color:#94a3b8;">Optional MP3/WAV track</span>
+          <strong>+ Add Audio</strong><br/>
+          <span id="audioFileName" style="font-size:0.8rem; color:#94a3b8;">Optional MP3/WAV</span>
           <input type="file" id="audioInput" accept="audio/*" style="display:none" />
         </div>
       </div>
-      <div id="photoCount" style="margin-top:10px; color:#94a3b8; font-size:0.9rem;">0 photos loaded</div>
+      <div id="photoCount" style="margin-top:10px; color:#94a3b8; font-size:0.85rem;">0 photos loaded</div>
       <div class="grid" id="previewGrid"></div>
     </div>
 
     <div class="card">
       <h3>2. Tell the AI What to Make</h3>
-      <textarea id="promptInput" rows="3" placeholder="Tell the AI what to create (e.g., 'Make an intense hype reel with my photos, write a voiceover, and match the beat')"></textarea>
-      
+      <textarea id="promptInput" rows="3" placeholder="Tell the AI what to create (e.g., 'Make an intense hype reel with my photos and match the right audio vibe')"></textarea>
       <div class="btn-row">
-        <button onclick="runFullStudio()">Generate AI Creation + Reel</button>
-        <button onclick="playReel()">Play Photo Reel + Audio</button>
-        <button onclick="runAI('Analyze all uploaded photos and recommend exact songs, sound effects, and BPM that match the vibe.')">Find Matching Audio</button>
-        <button class="secondary" onclick="speakResult()">Speak AI Voiceover</button>
+        <button onclick="runFullStudio()">Generate AI + Reel</button>
+        <button onclick="playReel()">Play Reel + Audio</button>
+        <button onclick="runAI('Analyze all uploaded photos and recommend exact songs, sound effects, and BPM that match the vibe.')">Find Best Audio</button>
+        <button class="secondary" onclick="speakResult()">AI Voiceover</button>
       </div>
     </div>
 
-    <div class="studio-grid">
-      <div class="card">
-        <h3>Live Visual & Reel Preview</h3>
-        <canvas id="reelCanvas" width="640" height="400"></canvas>
-        <div class="audio-controls">
-          <button class="secondary" style="padding:8px 12px;" onclick="playReel()">Play</button>
-          <button class="secondary" style="padding:8px 12px;" onclick="stopReel()">Stop</button>
-          <span id="reelStatus" style="font-size:0.85rem; color:#94a3b8;">Ready</span>
-        </div>
+    <div class="card">
+      <h3>3. Live Video Reel & Audio</h3>
+      <canvas id="reelCanvas" width="640" height="400"></canvas>
+      <div class="audio-controls">
+        <button class="secondary" style="padding:8px 14px;" onclick="playReel()">Play</button>
+        <button class="secondary" style="padding:8px 14px;" onclick="stopReel()">Stop</button>
+        <span id="reelStatus" style="font-size:0.85rem; color:#94a3b8;">Ready</span>
       </div>
+    </div>
 
-      <div class="card">
-        <h3>AI Director Output & Captions</h3>
-        <div class="output" id="outputBox">Your AI-generated script, captions, and audio cues will appear here...</div>
-      </div>
+    <div class="card">
+      <h3>4. AI Director Output</h3>
+      <div class="output" id="outputBox">Your AI script, captions, and audio matches will appear here...</div>
     </div>
   </div>
 
@@ -94,7 +89,6 @@
     let reelInterval = null;
     let currentSlide = 0;
 
-    // Handle Unlimited Photo Uploads
     document.getElementById('fileInput').addEventListener('change', (e) => {
       const files = Array.from(e.target.files);
       files.forEach(file => {
@@ -116,7 +110,6 @@
       });
     });
 
-    // Handle Audio File Upload
     document.getElementById('audioInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (file) {
@@ -146,12 +139,12 @@
       }
 
       if (captionText) {
-        ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+        ctx.fillStyle = "rgba(0, 0, 0, 0.7)";
         ctx.fillRect(0, canvas.height - 65, canvas.width, 65);
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 18px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(captionText.slice(0, 65), canvas.width / 2, canvas.height - 26);
+        ctx.fillText(captionText.slice(0, 55), canvas.width / 2, canvas.height - 26);
       }
     }
 
@@ -199,214 +192,20 @@
       const output = document.getElementById('outputBox');
 
       if (!apiKey) {
-        output.innerText = "Paste your free Gemini API key in the top-right box first (get one at ://google.com).";
+        output.innerText = "Paste your free Gemini API key in the top box first (get one at ://google.com).";
         return;
       }
 
       output.innerText = "AI is analyzing your photos and building your creation...";
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Media & Audio Studio</title>
-  <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: #090d16; color: #f8fafc; padding: 20px; }
-    .container { max-width: 1000px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #1e293b; padding-bottom: 16px; margin-bottom: 24px; }
-    h1 { margin: 0; font-size: 1.6rem; background: linear-gradient(90deg, #38bdf8, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    input[type="password"], textarea { width: 100%; background: #131b2e; border: 1px solid #2d3b59; color: white; border-radius: 10px; padding: 12px; font-size: 0.95rem; }
-    .api-box { width: 300px; }
-    .card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 20px; margin-bottom: 20px; }
-    .dropzone { border: 2px dashed #38bdf8; border-radius: 12px; padding: 28px; text-align: center; cursor: pointer; background: rgba(56, 189, 248, 0.06); transition: 0.2s; }
-    .dropzone:hover { background: rgba(56, 189, 248, 0.14); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
-    .grid img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid #334155; }
-    .btn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 16px; }
-    button { background: linear-gradient(135deg, #2563eb, #9333ea); color: white; border: none; padding: 14px 16px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: 0.15s; }
-    button:hover { opacity: 0.9; transform: translateY(-1px); }
-    button:active { transform: scale(0.98); }
-    button.secondary { background: #1e293b; border: 1px solid #334155; }
-    .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 768px) { .studio-grid { grid-template-columns: 1fr; } }
-    canvas { width: 100%; border-radius: 10px; background: #000; border: 1px solid #334155; display: block; }
-    .output { background: #070a11; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; min-height: 180px; max-height: 300px; overflow-y: auto; white-space: pre-wrap; line-height: 1.5; font-size: 0.92rem; }
-    .audio-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; background: #1e293b; padding: 10px 14px; border-radius: 10px; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>AI Media & Audio Studio</h1>
-      <div class="api-box">
-        <input type="password" id="apiKey" placeholder="Paste Gemini API Key (://google.com)" />
-      </div>
-    </header>
-
-    <div class="card">
-      <h3>1. Upload Unlimited Photos & Optional Audio Track</h3>
-      <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 12px;">
-        <div class="dropzone" onclick="document.getElementById('fileInput').click()">
-          <strong>+ Upload Unlimited Photos</strong><br/>
-          <span style="font-size:0.85rem; color:#94a3b8;">Click to select as many photos as you want</span>
-          <input type="file" id="fileInput" multiple accept="image/*" style="display:none" />
-        </div>
-        <div class="dropzone" style="border-color:#a855f7;" onclick="document.getElementById('audioInput').click()">
-          <strong>+ Upload Audio/Song</strong><br/>
-          <span id="audioFileName" style="font-size:0.85rem; color:#94a3b8;">Optional MP3/WAV track</span>
-          <input type="file" id="audioInput" accept="audio/*" style="display:none" />
-        </div>
-      </div>
-      <div id="photoCount" style="margin-top:10px; color:#94a3b8; font-size:0.9rem;">0 photos loaded</div>
-      <div class="grid" id="previewGrid"></div>
-    </div>
-
-    <div class="card">
-      <h3>2. Tell the AI What to Make</h3>
-      <textarea id="promptInput" rows="3" placeholder="Tell the AI what to create (e.g., 'Make an intense hype reel with my photos, write a voiceover, and match the beat')"></textarea>
-      
-      <div class="btn-row">
-        <button onclick="runFullStudio()">Generate AI Creation + Reel</button>
-        <button onclick="playReel()">Play Photo Reel + Audio</button>
-        <button onclick="runAI('Analyze all uploaded photos and recommend exact songs, sound effects, and BPM that match the vibe.')">Find Matching Audio</button>
-        <button class="secondary" onclick="speakResult()">Speak AI Voiceover</button>
-      </div>
-    </div>
-
-    <div class="studio-grid">
-      <div class="card">
-        <h3>Live Visual & Reel Preview</h3>
-        <canvas id="reelCanvas" width="640" height="400"></canvas>
-        <div class="audio-controls">
-          <button class="secondary" style="padding:8px 12px;" onclick="playReel()">Play</button>
-          <button class="secondary" style="padding:8px 12px;" onclick="stopReel()">Stop</button>
-          <span id="reelStatus" style="font-size:0.85rem; color:#94a3b8;">Ready</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>AI Director Output & Captions</h3>
-        <div class="output" id="outputBox">Your AI-generated script, captions, and audio cues will appear here...</div>
-      </div>
-    </div>
-  </div>
-
-  <audio id="bgAudioPlayer"></audio>
-
-  <script>
-    let uploadedImages = [];
-    let loadedImageElements = [];
-    let reelInterval = null;
-    let currentSlide = 0;
-
-    // Handle Unlimited Photo Uploads
-    document.getElementById('fileInput').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files);
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          const dataUrl = event.target.result;
-          const base64 = dataUrl.split(',')[1];
-          uploadedImages.push({ mimeType: file.type, data: base64, url: dataUrl });
-
-          const imgObj = new Image();
-          imgObj.src = dataUrl;
-          imgObj.onload = () => {
-            loadedImageElements.push(imgObj);
-            if (loadedImageElements.length === 1) drawSlide(0, "Ready to generate...");
-          };
-          renderGallery();
-        };
-        reader.readAsDataURL(file);
+      const parts = [{ text: `${instruction}\nUser Request: ${prompt || "Make something awesome with these photos."}` }];
+      uploadedImages.forEach(img => {
+        parts.push({ inlineData: { mimeType: img.mimeType, data: img.data } });
       });
-    });
 
-    // Handle Audio File Upload
-    document.getElementById('audioInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file) {
-        document.getElementById('audioFileName').innerText = file.name;
-        const player = document.getElementById('bgAudioPlayer');
-        player.src = URL.createObjectURL(file);
-      }
-    });
-
-    function renderGallery() {
-      document.getElementById('photoCount').innerText = `${uploadedImages.length} photos loaded`;
-      document.getElementById('previewGrid').innerHTML = uploadedImages.map(img => `<img src="${img.url}" />`).join('');
-    }
-
-    function drawSlide(index, captionText = "") {
-      const canvas = document.getElementById('reelCanvas');
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = "#000";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      if (loadedImageElements.length > 0) {
-        const img = loadedImageElements[index % loadedImageElements.length];
-        const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
-        const w = img.width * scale;
-        const h = img.height * scale;
-        ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
-      }
-
-      if (captionText) {
-        ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
-        ctx.fillRect(0, canvas.height - 65, canvas.width, 65);
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 18px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(captionText.slice(0, 65), canvas.width / 2, canvas.height - 26);
-      }
-    }
-
-    function playReel() {
-      if (loadedImageElements.length === 0) {
-        document.getElementById('reelStatus').innerText = "Upload photos first!";
-        return;
-      }
-      stopReel();
-      const player = document.getElementById('bgAudioPlayer');
-      if (player.src) {
-        player.currentTime = 0;
-        player.play();
-      } else {
-        playSynthBeat();
-      }
-
-      const lines = document.getElementById('outputBox').innerText.split('\n').filter(l => l.trim().length > 0);
-      currentSlide = 0;
-      document.getElementById('reelStatus').innerText = "Playing reel + audio...";
-      drawSlide(currentSlide, lines[0] || "");
-
-      reelInterval = setInterval(() => {
-        currentSlide++;
-        drawSlide(currentSlide, lines[currentSlide % lines.length] || "");
-      }, 2200);
-    }
-
-    function stopReel() {
-      clearInterval(reelInterval);
-      const player = document.getElementById('bgAudioPlayer');
-      player.pause();
-      speechSynthesis.cancel();
-      document.getElementById('reelStatus').innerText = "Stopped";
-    }
-
-    async function runFullStudio() {
-      await runAI("You are an elite AI creative director. Based on the user's prompt and all uploaded photos, write punchy short lines (one per photo) for a video reel, followed by exact music/sound effect recommendations.");
-      if (loadedImageElements.length > 0) playReel();
-    }
-
-    async function runAI(instruction) {
-      const apiKey = document.getElementById('apiKey').value.trim();
-      const prompt = document.getElementById('promptInput').value.trim();
-      const output = document.getElementById('outputBox');
-
-      if (!apiKey) {
-        output.innerText = "Paste your free Gemini API key in the top-right box first (get one at ://google.com).";
-        return;
-      }
-
-      output.innerText = "AI is analyzing your photos and building your creation...";
+      try {
+        const res = await fetch(`https://googleapis.com{apiKey}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts }] })
+        });
+        const data = await res.json();
