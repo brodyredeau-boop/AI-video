@@ -1,0 +1,117 @@
+import streamlit as st
+from google import genai
+from google.genai import types
+from PIL import Image
+import os
+
+# Page setup
+st.set_page_config(page_title="AI Media & Audio Studio", layout="wide")
+st.title("AI Media & Audio Studio")
+
+# Sidebar for API Key & Settings
+with st.sidebar:
+    st.header("Settings")
+    api_key = st.text_input("Enter Gemini API Key", type="password")
+    st.caption("Get a key at Google AI Studio (://google.com)")
+    
+    st.divider()
+    st.subheader("Audio Track Library")
+    # Drop real .mp3 or .wav files into an 'audio_library' folder next to this script
+    audio_mode = st.radio(
+        "Audio Source:",
+        ["AI Suggests Mood & Vibe", "Match Local Audio File"]
+    )
+
+# Initialize Gemini Client
+client = None
+if api_key:
+    client = genai.Client(api_key=api_key)
+
+# Main Interface: Unlimited Photo Uploader
+st.subheader("1. Upload Unlimited Photos")
+uploaded_files = st.file_uploader(
+    "Drag and drop as many photos as you want",
+    type=["png", "jpg", "jpeg", "webp"],
+    accept_multiple_files=True
+)
+
+# Preview uploaded photos in a clean grid
+images = []
+if uploaded_files:
+    st.write(f"**{len(uploaded_files)} photos loaded**")
+    cols = st.columns(4)
+    for idx, file in enumerate(uploaded_files):
+        img = Image.open(file)
+        images.append(img)
+        with cols[idx % 4]:
+            st.image(img, use_container_width=True, caption=file.name)
+
+# Prompt Box
+st.subheader("2. Tell the AI What to Make")
+user_prompt = st.text_area(
+    "Describe your vision (e.g., 'Make a dramatic movie trailer script using these photos and pick the right background music')",
+    height=100
+)
+
+# Interactive Action Buttons
+st.subheader("3. Click an Action")
+col1, col2, col3, col4 = st.columns(4)
+
+btn_create = col1.button("Generate Custom Creation", use_container_width=True)
+btn_story = col2.button("Build Video/Reel Script", use_container_width=True)
+btn_audio = col3.button("Find Best Audio Match", use_container_width=True)
+btn_analyze = col4.button("Analyze All Photos", use_container_width=True)
+
+# Helper function to run Gemini
+def run_ai(task_instruction):
+    if not client:
+        st.error("Please enter your Gemini API Key in the left sidebar first!")
+        return
+    if not images and not user_prompt:
+        st.warning("Upload at least one photo or type a prompt first.")
+        return
+
+    with st.spinner("AI is analyzing your photos and building your result..."):
+        try:
+            # Combine instruction, user prompt, and all uploaded images
+            contents = [task_instruction]
+            if user_prompt:
+                contents.append(f"User Request: {user_prompt}")
+            contents.extend(images)
+
+            # Uses Gemini 2.5 Flash for fast, high-intelligence multimodal reasoning
+            response = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=contents,
+            )
+            
+            st.success("Done!")
+            st.markdown(response.text)
+
+            # Audio Matching Logic
+            if audio_mode == "Match Local Audio File":
+                st.divider()
+                st.subheader("Paired Audio Preview")
+                # Example: Looks for a local 'sample.mp3' if you add one to your folder
+                if os.path.exists("sample.mp3"):
+                    st.audio("sample.mp3")
+                else:
+                    st.info("Tip: Drop .mp3 files into this app's folder and connect a free music API (like Freesound or Jamendo) to auto-play tracks here.")
+
+        except Exception as e:
+            st.error(f"Error: {e}")
+
+# Wire up every button
+if btn_create:
+    run_ai("You are an elite creative AI director. Fulfill the user's exact request using all uploaded images. Also recommend the exact genre, BPM, and sound effects needed.")
+
+if btn_story:
+    run_ai("Turn these uploaded photos into a scene-by-scene video/reel script. Include timestamps, visual transitions, voiceover lines, and exact audio/music cues.")
+
+if btn_audio:
+    run_ai("Analyze the mood, colors, and action in these photos. Recommend 5 specific audio styles, sound effects, and music tracks that fit best, explaining why each fits.")
+
+if btn_analyze:
+    run_ai("Provide a detailed breakdown of every photo uploaded, how they connect together, and creative ideas for what can be built with them.")
+streamlit run app.py
+https://github.com/brodyredeau-boop/AI-video.git
